@@ -12,8 +12,8 @@
 
 Esta práctica se realiza en grupos de **2 personas**. Rellenad vuestros datos sin eliminar los comentarios delimitadores:
 
-- **Alumno 1 (Apellidos, Nombre):** <!-- INICIO RESPUESTA --> <!-- FIN RESPUESTA -->
-- **Alumno 2 (Apellidos, Nombre):** <!-- INICIO RESPUESTA --> <!-- FIN RESPUESTA -->
+- **Alumno 1 (LLilart, Rosana):** <!-- INICIO RESPUESTA --> <!-- FIN RESPUESTA -->
+- **Alumno 2 (Sanchez, Miryam Raquel):** <!-- INICIO RESPUESTA --> <!-- FIN RESPUESTA -->
 
 ---
 
@@ -53,10 +53,19 @@ Esta práctica se realiza en grupos de **2 personas**. Rellenad vuestros datos s
 ## Ejercicio 1
 
 > Utilizando **Jena ARQ** sobre el archivo `sparqlIn11Minutes.ttl`, plantead una consulta para obtener: **nombre, apellidos y cargo** en la empresa de todos los empleados que **no realizaron** el curso de orientación.
-
 <!-- INICIO RESPUESTA -->
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX sn: <http://www.snee.com/hr/>
+
+SELECT ?givenName ?familyName ?title
+WHERE
+{
+   ?person vcard:given-name ?givenName .
+   ?person vcard:family-name ?familyName .
+   ?person vcard:title ?title .
+   FILTER NOT EXISTS { ?person sn:completedOrientation ?oDate . }
+}
 ```
 
 ![Resultado Ejercicio 1](img/ej01_resultado.png)
@@ -70,10 +79,23 @@ Esta práctica se realiza en grupos de **2 personas**. Rellenad vuestros datos s
 
 <!-- INICIO RESPUESTA -->
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX sn: <http://www.snee.com/hr/>
+
+SELECT ?nombreCompleto ?title ?oDate
+WHERE
+{
+   ?person vcard:given-name ?givenName .
+   ?person vcard:family-name ?familyName .
+   ?person vcard:title ?title .
+   ?person sn:completedOrientation ?oDate .
+   BIND(CONCAT(?familyName, ", ", ?givenName) AS ?nombreCompleto)
+   FILTER(?oDate > "2015-03-01")
+}
 ```
 
 **Breve nota sobre el tipo de dato de la fecha:**
+La fecha es un literal de tipo xsd:string (no xsd:date). El FILTER compara cadenas, y funciona porque el formato ISO AAAA-MM-DD ordena igual alfabéticamente que cronológicamente.Se ha comprobado con la función DATATYPE() que las tres fechas son de tipo http://www.w3.org/2001/XMLSchema#string.
 
 ![Resultado Ejercicio 2](img/ej02_resultado.png)
 <!-- FIN RESPUESTA -->
@@ -86,9 +108,23 @@ Esta práctica se realiza en grupos de **2 personas**. Rellenad vuestros datos s
 
 <!-- INICIO RESPUESTA -->
 **Enunciado propuesto:**
+Obtener el nombre completo (en formato "Nombre Apellido"), el cargo y la fecha de contratación de los empleados contratados antes del 1 de marzo de 2015, mostrando además la fecha de su curso de orientación si la tienen. Los empleados que no hayan hecho el curso deben aparecer igualmente, con esa columna vacía.
 
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX sn: <http://www.snee.com/hr/>
+
+SELECT ?nombreCompleto ?title ?hireDate ?oDate
+WHERE
+{
+   ?person vcard:given-name ?givenName .
+   ?person vcard:family-name ?familyName .
+   ?person vcard:title ?title .
+   ?person sn:hireDate ?hireDate .
+   OPTIONAL { ?person sn:completedOrientation ?oDate . }
+   BIND(CONCAT(?givenName, " ", ?familyName) AS ?nombreCompleto)
+   FILTER(?hireDate < "2015-03-01")
+}
 ```
 
 ![Resultado Ejercicio 3](img/ej03_resultado.png)
@@ -102,7 +138,16 @@ Esta práctica se realiza en grupos de **2 personas**. Rellenad vuestros datos s
 
 <!-- INICIO RESPUESTA -->
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX ab: <http://learningsparql.com/ns/addressbook#>
+
+SELECT ?firstName ?lastName ?email
+WHERE
+{
+   ?person ab:firstName ?firstName .
+   ?person ab:lastName ?lastName .
+   ?person ab:email ?email .
+   FILTER(STRENDS(?email, "@gmail.com"))
+}
 ```
 
 ![Resultado Ejercicio 4](img/ej04_resultado.png)
