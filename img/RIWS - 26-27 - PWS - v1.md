@@ -161,7 +161,25 @@ WHERE
 
 <!-- INICIO RESPUESTA -->
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?tenista (STR(?etiqueta) AS ?nombre) ?fechaNacimiento
+WHERE {
+    ?tenista a dbo:TennisPlayer .
+    ?tenista rdfs:label ?etiqueta .
+    ?tenista dbo:birthDate ?fechaNacimiento .
+
+    FILTER(LANG(?etiqueta) = "en")
+    FILTER(DATATYPE(?fechaNacimiento) = xsd:date)
+
+    FILTER NOT EXISTS {
+        ?tenista a dbo:Monument .
+    }
+}
+ORDER BY DESC(?fechaNacimiento)
+LIMIT 10
 ```
 
 ![Resultado Ejercicio 5](img/ej05_resultado.png)
@@ -175,9 +193,39 @@ WHERE
 
 <!-- INICIO RESPUESTA -->
 **Enunciado propuesto:**
+Obtener el nombre, la población y la capital de los países registrados en DBpedia cuya población sea superior a 10 millones de habitantes. Mostrar el nombre en inglés y la capital cuando esté disponible. Ordenar los resultados de mayor a menor población y limitar la salida a 10 países.
 
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?pais ?nombre ?poblacion ?capital
+
+WHERE {
+
+    ?pais a dbo:Country .
+
+    ?pais rdfs:label ?etiqueta .
+
+    FILTER(LANG(?etiqueta) = "en")
+
+    BIND(STR(?etiqueta) AS ?nombre)
+
+    ?pais dbo:populationTotal ?poblacion .
+
+    FILTER(
+        isNumeric(?poblacion) &&
+        ?poblacion > 10000000
+    )
+
+    OPTIONAL {
+        ?pais dbo:capital ?capital .
+    }
+}
+
+ORDER BY DESC(?poblacion)
+
+LIMIT 10
 ```
 
 ![Resultado Ejercicio 6](img/ej06_resultado.png)
