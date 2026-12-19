@@ -282,23 +282,328 @@ LIMIT 10
 
 <!-- INICIO RESPUESTA -->
 **Descripción del dominio y tipos/propiedades de Schema.org utilizados:**
-
+El conjunto de datos modela un dominio cinematográfico reutilizando el vocabulario Schema.org, complementado con tipos de datos explícitos de XML Schema (xsd:) y un enlace externo a Wikidata.
+Tipos: schema:Movie, schema:Person, schema:Organization y schema:AggregateRating (nodo vacío).
+Propiedades: schema:name, schema:datePublished, schema:duration, schema:genre, schema:director, schema:actor, schema:productionCompany, schema:birthDate, schema:aggregateRating, schema:ratingValue, schema:ratingCount y schema:sameAs.
+Tipos de datos: xsd:date, xsd:duration, xsd:decimal y xsd:integer.
 ```turtle
-# Escribid aquí vuestro grafo RDF en formato Turtle
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/cine/> .
+
+ex:HiddenFigures a schema:Movie ;
+    schema:name "Figuras ocultas"@es , "Hidden Figures"@en ;
+    schema:datePublished "2016-12-25"^^xsd:date ;
+    schema:duration "PT2H7M"^^xsd:duration ;
+    schema:genre "Drama" ;
+    schema:director ex:TheodoreMelfi ;
+    schema:actor ex:TarajiPHenson , ex:OctaviaSpencer , ex:MahershalaAli ;
+    schema:productionCompany ex:CherninEntertainment , ex:Fox2000Pictures ;
+    schema:aggregateRating _:rating ;
+    schema:sameAs <https://www.wikidata.org/entity/Q23755544> .
+
+_:rating a schema:AggregateRating ;
+    schema:ratingValue "7.8"^^xsd:decimal ;
+    schema:ratingCount "260000"^^xsd:integer .
+
+ex:TheHelp a schema:Movie ;
+    schema:name "Criadas y señoras"@es , "The Help"@en ;
+    schema:datePublished "2011-08-10"^^xsd:date ;
+    schema:duration "PT2H26M"^^xsd:duration ;
+    schema:genre "Drama" ;
+    schema:director ex:TateTaylor ;
+    schema:actor ex:ViolaDavis , ex:EmmaStone , ex:OctaviaSpencer ;
+    schema:productionCompany ex:DreamWorksPictures , ex:ParticipantMedia .
+
+ex:GreenBook a schema:Movie ;
+    schema:name "Green Book"@es , "Green Book"@en ;
+    schema:datePublished "2018-11-16"^^xsd:date ;
+    schema:duration "PT2H10M"^^xsd:duration ;
+    schema:genre "Drama" ;
+    schema:director ex:PeterFarrelly ;
+    schema:actor ex:ViggoMortensen , ex:MahershalaAli ;
+    schema:productionCompany ex:ParticipantMedia , ex:DreamWorksPictures .
+
+ex:TheodoreMelfi a schema:Person ; schema:name "Theodore Melfi" .
+ex:TateTaylor a schema:Person ;
+    schema:name "Tate Taylor" ;
+    schema:birthDate "1969-06-03"^^xsd:date .
+ex:PeterFarrelly a schema:Person ; schema:name "Peter Farrelly" .
+ex:TarajiPHenson a schema:Person ; schema:name "Taraji P. Henson" .
+ex:OctaviaSpencer a schema:Person ; schema:name "Octavia Spencer" .
+ex:MahershalaAli a schema:Person ; schema:name "Mahershala Ali" .
+ex:ViolaDavis a schema:Person ; schema:name "Viola Davis" .
+ex:EmmaStone a schema:Person ; schema:name "Emma Stone" .
+ex:ViggoMortensen a schema:Person ; schema:name "Viggo Mortensen" .
+
+ex:CherninEntertainment a schema:Organization ; schema:name "Chernin Entertainment" .
+ex:Fox2000Pictures a schema:Organization ; schema:name "Fox 2000 Pictures" .
+ex:DreamWorksPictures a schema:Organization ; schema:name "DreamWorks Pictures" .
+ex:ParticipantMedia a schema:Organization ; schema:name "Participant Media" .
 ```
 
 **Salida en JSON-LD generada con `riot --output=JSONLD`:**
 
 ```json
-// Pegad aquí el JSON-LD generado
+{
+    "@graph": [
+        {
+            "@id": "ex:ParticipantMedia",
+            "schema:name": "Participant Media",
+            "@type": "schema:Organization"
+        },
+        {
+            "@id": "ex:DreamWorksPictures",
+            "schema:name": "DreamWorks Pictures",
+            "@type": "schema:Organization"
+        },
+        {
+            "@id": "ex:Fox2000Pictures",
+            "schema:name": "Fox 2000 Pictures",
+            "@type": "schema:Organization"
+        },
+        {
+            "@id": "ex:CherninEntertainment",
+            "schema:name": "Chernin Entertainment",
+            "@type": "schema:Organization"
+        },
+        {
+            "@id": "ex:ViggoMortensen",
+            "schema:name": "Viggo Mortensen",
+            "@type": "schema:Person"
+        },
+        {
+            "@id": "ex:EmmaStone",
+            "schema:name": "Emma Stone",
+            "@type": "schema:Person"
+        },
+        {
+            "@id": "ex:ViolaDavis",
+            "schema:name": "Viola Davis",
+            "@type": "schema:Person"
+        },
+        {
+            "@id": "ex:MahershalaAli",
+            "schema:name": "Mahershala Ali",
+            "@type": "schema:Person"
+        },
+        {
+            "@id": "ex:OctaviaSpencer",
+            "schema:name": "Octavia Spencer",
+            "@type": "schema:Person"
+        },
+        {
+            "@id": "ex:TarajiPHenson",
+            "schema:name": "Taraji P. Henson",
+            "@type": "schema:Person"
+        },
+        {
+            "@id": "ex:PeterFarrelly",
+            "schema:name": "Peter Farrelly",
+            "@type": "schema:Person"
+        },
+        {
+            "@id": "ex:TateTaylor",
+            "schema:birthDate": {
+                "@value": "1969-06-03",
+                "@type": "xsd:date"
+            },
+            "schema:name": "Tate Taylor",
+            "@type": "schema:Person"
+        },
+        {
+            "@id": "ex:TheodoreMelfi",
+            "schema:name": "Theodore Melfi",
+            "@type": "schema:Person"
+        },
+        {
+            "@id": "ex:GreenBook",
+            "schema:productionCompany": [
+                {
+                    "@id": "ex:DreamWorksPictures"
+                },
+                {
+                    "@id": "ex:ParticipantMedia"
+                }
+            ],
+            "schema:actor": [
+                {
+                    "@id": "ex:MahershalaAli"
+                },
+                {
+                    "@id": "ex:ViggoMortensen"
+                }
+            ],
+            "schema:director": {
+                "@id": "ex:PeterFarrelly"
+            },
+            "schema:genre": "Drama",
+            "schema:duration": {
+                "@value": "PT2H10M",
+                "@type": "xsd:duration"
+            },
+            "schema:datePublished": {
+                "@value": "2018-11-16",
+                "@type": "xsd:date"
+            },
+            "schema:name": [
+                {
+                    "@language": "en",
+                    "@value": "Green Book"
+                },
+                {
+                    "@language": "es",
+                    "@value": "Green Book"
+                }
+            ],
+            "@type": "schema:Movie"
+        },
+        {
+            "@id": "ex:TheHelp",
+            "schema:productionCompany": [
+                {
+                    "@id": "ex:ParticipantMedia"
+                },
+                {
+                    "@id": "ex:DreamWorksPictures"
+                }
+            ],
+            "schema:actor": [
+                {
+                    "@id": "ex:OctaviaSpencer"
+                },
+                {
+                    "@id": "ex:EmmaStone"
+                },
+                {
+                    "@id": "ex:ViolaDavis"
+                }
+            ],
+            "schema:director": {
+                "@id": "ex:TateTaylor"
+            },
+            "schema:genre": "Drama",
+            "schema:duration": {
+                "@value": "PT2H26M",
+                "@type": "xsd:duration"
+            },
+            "schema:datePublished": {
+                "@value": "2011-08-10",
+                "@type": "xsd:date"
+            },
+            "schema:name": [
+                {
+                    "@language": "en",
+                    "@value": "The Help"
+                },
+                {
+                    "@language": "es",
+                    "@value": "Criadas y señoras"
+                }
+            ],
+            "@type": "schema:Movie"
+        },
+        {
+            "@id": "_:9a363d9731e2a0820a7e12addc01d5b8",
+            "schema:ratingCount": {
+                "@value": "260000",
+                "@type": "xsd:integer"
+            },
+            "schema:ratingValue": {
+                "@value": "7.8",
+                "@type": "xsd:decimal"
+            },
+            "@type": "schema:AggregateRating"
+        },
+        {
+            "@id": "ex:HiddenFigures",
+            "schema:sameAs": {
+                "@id": "https://www.wikidata.org/entity/Q23755544"
+            },
+            "schema:aggregateRating": {
+                "@id": "_:9a363d9731e2a0820a7e12addc01d5b8"
+            },
+            "schema:productionCompany": [
+                {
+                    "@id": "ex:Fox2000Pictures"
+                },
+                {
+                    "@id": "ex:CherninEntertainment"
+                }
+            ],
+            "schema:actor": [
+                {
+                    "@id": "ex:MahershalaAli"
+                },
+                {
+                    "@id": "ex:OctaviaSpencer"
+                },
+                {
+                    "@id": "ex:TarajiPHenson"
+                }
+            ],
+            "schema:director": {
+                "@id": "ex:TheodoreMelfi"
+            },
+            "schema:genre": "Drama",
+            "schema:duration": {
+                "@value": "PT2H7M",
+                "@type": "xsd:duration"
+            },
+            "schema:datePublished": {
+                "@value": "2016-12-25",
+                "@type": "xsd:date"
+            },
+            "schema:name": [
+                {
+                    "@language": "en",
+                    "@value": "Hidden Figures"
+                },
+                {
+                    "@language": "es",
+                    "@value": "Figuras ocultas"
+                }
+            ],
+            "@type": "schema:Movie"
+        }
+    ],
+    "@context": {
+        "schema": "https://schema.org/",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "ex": "http://example.org/cine/"
+    }
+}
 ```
 
 ![Validación y conversión RIOT Ejercicio 8](img/ej08_validacion.png)
 
 **Enunciado de la consulta propuesta:**
+Obtener el título en español, la fecha de estreno y el nombre del director de las películas estrenadas antes del 1 de enero de 2018, ordenadas cronológicamente por fecha de estreno. De forma opcional, se ha mostrado la fecha de nacimiento del director y, en caso de existir una valoración agregada, su puntuación media y el número total de votos.
 
 ```sparql
-# Escribid aquí la consulta SPARQL
+PREFIX schema: <https://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?titulo ?estreno ?director ?nacimiento ?puntuacion ?votos
+WHERE {
+  ?pelicula a schema:Movie ;
+            schema:name ?titulo ;
+            schema:datePublished ?estreno ;
+            schema:director ?dir .
+  ?dir schema:name ?director .
+
+  OPTIONAL { ?dir schema:birthDate ?nacimiento . }
+
+  OPTIONAL {
+    ?pelicula schema:aggregateRating ?rating .
+    ?rating schema:ratingValue ?puntuacion ;
+            schema:ratingCount ?votos .
+  }
+
+  FILTER (lang(?titulo) = "es")
+  FILTER (?estreno < "2018-01-01"^^xsd:date)
+}
+ORDER BY ?estreno
 ```
 
 ![Resultado Ejercicio 8](img/ej08_resultado.png)
